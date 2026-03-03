@@ -2,21 +2,23 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sistema de Tickets - Unidad 3</title>
 
-  <!-- Bootstrap 5 CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.css" rel="stylesheet">
+  <!-- Cargar Bootstrap 5 desde el CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Vue 3 CDN (opcional) -->
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 
+  <!-- Estilos adicionales -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="bg-primary text-white py-3 mb-4">
     <div class="container">
       <h1 class="h3">Sistema de Tickets — Unidad 3 (Programación del lado del cliente)</h1>
+      <!-- Contador de comentarios urgentes -->
       <p id="urgentCounter" class="mb-0">Comentarios urgentes: <span id="urgentCount">0</span></p>
     </div>
   </header>
@@ -28,29 +30,38 @@
           <div class="card-body">
             <h5 class="card-title">Escribe la información solicitada</h5>
             <form @submit.prevent="handleSubmit">
+              <!-- Campo de nombre -->
               <div class="mb-2">
                 <label class="form-label">Nombre</label>
-                <input v-model="form.nombre" class="form-control" type="text" />
+                <input v-model="form.nombre" class="form-control" type="text" required />
                 <div v-if="errors.nombre" class="form-text text-danger">{{ errors.nombre }}</div>
               </div>
+
+              <!-- Campo de email -->
               <div class="mb-2">
                 <label class="form-label">Email</label>
-                <input v-model="form.email" class="form-control" type="email" />
+                <input v-model="form.email" class="form-control" type="email" required />
                 <div v-if="errors.email" class="form-text text-danger">{{ errors.email }}</div>
               </div>
+
+              <!-- Campo de prioridad -->
               <div class="mb-2">
                 <label class="form-label">Prioridad</label>
-                <select v-model="form.prioridad" class="form-select">
+                <select v-model="form.prioridad" class="form-select" required>
                   <option value="baja">Baja</option>
                   <option value="normal">Normal</option>
                   <option value="alta">Alta</option>
                 </select>
               </div>
+
+              <!-- Campo para mensaje o falla -->
               <div class="mb-2">
                 <label class="form-label">Mensaje o Falla</label>
-                <textarea v-model="form.mensaje" rows="4" class="form-control"></textarea>
+                <textarea v-model="form.mensaje" rows="4" class="form-control" required></textarea>
                 <div v-if="errors.mensaje" class="form-text text-danger">{{ errors.mensaje }}</div>
               </div>
+
+              <!-- Botón de enviar -->
               <button class="btn btn-primary" type="submit">Enviar</button>
             </form>
           </div>
@@ -85,7 +96,7 @@
 
     <section>
       <h2 class="h5 mb-3">Lista de Tickets</h2>
-      <div v-if="filteredMessages.length === 0" class="text-muted">No hay Ticketss.</div>
+      <div v-if="filteredMessages.length === 0" class="text-muted">No hay Tickets.</div>
 
       <div class="list-group">
         <div v-for="(m, idx) in filteredMessages" :key="m.id"
@@ -117,4 +128,3 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
